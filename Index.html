@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umar Rashid — IT Administrator & Cloud Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --bg-card: #0d1422;
+    --bg-card2: #111928;
+    --cyan: #00e5c8;
+    --cyan-dim: #00b09a;
+    --blue: #3b82f6;
+    --blue-dim: #1d4ed8;
+    --text: #e8edf5;
+    --text-muted: #7a8ba8;
+    --text-dim: #4a5a72;
+    --border: rgba(0,229,200,0.12);
+    --border-bright: rgba(0,229,200,0.3);
+    --grid: rgba(0,229,200,0.04);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,229,200,0.08);
+    border: 1px solid var(--border-bright);
+    border-radius: 2rem;
+    padding: 0.35rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--cyan); }
+
+  .hero-subtitle {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    max-width: 600px;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #00fff5;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-bright);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
+  }
+
+  /* SECTION WRAPPER */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--cyan-dim);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover::before { transform: scaleY(1); }
+  .skill-card:hover { border-color: var(--border-bright); background: var(--bg-card2); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(0,229,200,0.07);
+    border: 1px solid rgba(0,229,200,0.15);
+    border-radius: 0.2rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-left: 2rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 0.35rem;
+    width: 10px; height: 10px;
+    border: 2px solid var(--cyan);
+    background: var(--bg);
+    border-radius: 50%;
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-company {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+  }
+
+  .timeline-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .timeline-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-card li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--cyan-dim);
+    font-size: 0.7rem;
+    top: 0.1rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-4px);
+    background: var(--bg-card2);
+  }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--cyan-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+
+  .edu-card:hover { border-color: var(--border-bright); }
+
+  .edu-degree {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .edu-school {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  /* CERTIFICATIONS */
+  .certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.9rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .cert-badge:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .cert-icon {
+    width: 28px; height: 28px;
+    background: rgba(0,229,200,0.1);
+    border-radius: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-link:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: rgba(0,229,200,0.05);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 4rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    .section-divider { margin: 0 1.5rem; }
+  }
+
+  /* GLOWING ORBS */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+  }
+
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: var(--cyan);
+    top: -200px; left: -100px;
+  }
+
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: var(--blue);
+    bottom: 10%; right: -100px;
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">UR://portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Available for opportunities · Hyderabad, India</div>
+  <h1>Umar<br><span>Rashid</span></h1>
+  <p class="hero-subtitle">IT Administrator & Cloud Infrastructure Engineer specializing in Microsoft Azure, M365 migration, and IT cost optimization across enterprise environments.</p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">YEARS EXP</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100+</span>
+      <span class="stat-label">ENDPOINTS MANAGED</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">99%+</span>
+      <span class="stat-label">PLATFORM UPTIME</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">CLOUD PLATFORMS</span>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="mailto:umarrashid414@gmail.com" class="btn btn-primary">Get in Touch</a>
+    <a href="https://github.com/Umii414" target="_blank" class="btn btn-secondary">GitHub ↗</a>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">01 — EXPERTISE</div>
+  <h2 class="section-title">Core Competencies</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-title">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">Azure AD</span>
+        <span class="tag">MFA</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">AWS VPC</span>
+        <span class="tag">AWS IAM</span>
+        <span class="tag">S3</span>
+        <span class="tag">Lambda</span>
+        <span class="tag">Google Cloud</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-title">Collaboration Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Microsoft 365 Admin</span>
+        <span class="tag">Exchange Online</span>
+        <span class="tag">Teams</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Gmail Admin</span>
+        <span class="tag">Drive</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Networking</div>
+      <div class="skill-tags">
+        <span class="tag">DNS</span>
+        <span class="tag">DHCP</span>
+        <span class="tag">VPN</span>
+        <span class="tag">VLAN</span>
+        <span class="tag">Cisco Routers</span>
+        <span class="tag">LAN Infrastructure</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-title">Identity & Access</div>
+      <div class="skill-tags">
+        <span class="tag">SSO</span>
+        <span class="tag">MFA</span>
+        <span class="tag">Conditional Access</span>
+        <span class="tag">Group Policy</span>
+        <span class="tag">BitLocker</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">IT Strategy & Cost</div>
+      <div class="skill-tags">
+        <span class="tag">License Optimization</span>
+        <span class="tag">Vendor Management</span>
+        <span class="tag">SOP Development</span>
+        <span class="tag">IT Budget Analysis</span>
+        <span class="tag">Migration Strategy</span>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-title">Tools & Operations</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">Jira</span>
+        <span class="tag">ServiceNow</span>
+        <span class="tag">AWS CloudWatch</span>
+        <span class="tag">IT Asset Lifecycle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 — CAREER</div>
+  <h2 class="section-title">Work Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">JUNE 2024 — PRESENT</div>
+      <div class="timeline-role">IT Administrator — Cloud & Infrastructure</div>
+      <div class="timeline-company">Everest Infra Ventures India (P) Ltd · Hyderabad, Telangana</div>
+      <div class="timeline-card">
+        <ul>
+          <li>Administer and monitor Microsoft 365 and Google Workspace environments across 100+ endpoints, maintaining 99%+ platform availability.</li>
+          <li>Proposed and led end-to-end migration from Google Workspace to Microsoft 365 — including data migration, user transition, and post-migration support — reducing licensing costs and improving collaboration capabilities.</li>
+          <li>Manage Azure Active Directory for SSO, MFA, and role-based access control across all enterprise tools and applications.</li>
+          <li>Identify and implement IT cost-reduction strategies including license right-sizing and vendor consolidation.</li>
+          <li>Automate platform configurations, user provisioning/deprovisioning workflows, and backup processes.</li>
+          <li>Developed SOPs and incident response playbooks, reducing average resolution time for recurring issues.</li>
+          <li>Provide IT strategy guidance to leadership on infrastructure scalability and cloud cost governance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">AUG 2023 — JUNE 2024</div>
+      <div class="timeline-role">Supervisor — Information Technology</div>
+      <div class="timeline-company">Cinepolis India Pvt. Ltd · India</div>
+      <div class="timeline-card">
+        <ul>
+          <li>Managed end-to-end IT operations across cinema branch, overseeing hardware, software, and network infrastructure.</li>
+          <li>Streamlined Theatre Management System (TMS) and Library Management System (LMS) update processes, reducing deployment time.</li>
+          <li>Monitored and maintained Cisco routers, switches, and server infrastructure, optimizing network performance and uptime.</li>
+          <li>Utilized cloud platforms to enhance system reliability and build failover mechanisms for digital content delivery.</li>
+          <li>Established proactive monitoring and alerting systems for rapid resolution of critical infrastructure issues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">OCT 2022 — AUG 2024</div>
+      <div class="timeline-role">Desktop Support Engineer L2</div>
+      <div class="timeline-company">Renovision Automation Services Pvt. Ltd (Client: Wipro Technologies) · India</div>
+      <div class="timeline-card">
+        <ul>
+          <li>Provided Tier-2 support for a diverse fleet of laptops, desktops, switches, and IT peripherals.</li>
+          <li>Managed Azure Active Directory to streamline secure identity and access management.</li>
+          <li>Implemented BitLocker Encryption protocols ensuring compliance with organizational security standards.</li>
+          <li>Monitored and optimized network performance, proactively resolving bandwidth, latency, and downtime incidents.</li>
+          <li>Managed full IT asset lifecycle including tagging, tracking, and timely refresh of end-user devices.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — ACHIEVEMENTS</div>
+  <h2 class="section-title">Notable Projects</h2>
+
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT 01</div>
+      <div class="project-title">Google Workspace → Microsoft 365 Migration</div>
+      <div class="project-desc">Proposed and led full organizational migration managing data transfer, user communication, license optimization, and post-migration support — significantly reducing operational costs.</div>
+      <div class="project-stack">
+        <span class="tag">Microsoft 365</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Data Migration</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT 02</div>
+      <div class="project-title">IT Cost Optimization Audit</div>
+      <div class="project-desc">Conducted a comprehensive infrastructure review and recommended license consolidation and vendor renegotiation strategies, resulting in measurable cost savings for the organization.</div>
+      <div class="project-stack">
+        <span class="tag">Cost Optimization</span>
+        <span class="tag">Vendor Management</span>
+        <span class="tag">IT Strategy</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT 03</div>
+      <div class="project-title">Azure AD & M365 Enterprise Rollout</div>
+      <div class="project-desc">Led end-to-end identity management setup including SSO, MFA, and RBAC configuration for 100+ users at Everest Infra Ventures, establishing a secure enterprise access framework.</div>
+      <div class="project-stack">
+        <span class="tag">Azure AD</span>
+        <span class="tag">SSO</span>
+        <span class="tag">MFA</span>
+        <span class="tag">RBAC</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT 04</div>
+      <div class="project-title">Cloud Architecture — IIT Roorkee</div>
+      <div class="project-desc">Academic project covering VPC design, S3 hosting, Lambda functions, CI/CD pipelines, Dockerization, and Microservices Architecture as part of the Executive PGP in Cloud Computing & DevOps.</div>
+      <div class="project-stack">
+        <span class="tag">AWS</span>
+        <span class="tag">VPC</span>
+        <span class="tag">Lambda</span>
+        <span class="tag">Docker</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT 05</div>
+      <div class="project-title">AI-Assisted Website Development</div>
+      <div class="project-desc">Independently conceptualized and deployed a functional website using AI-assisted tools, demonstrating rapid adoption of emerging technologies and a full-stack deployment workflow.</div>
+      <div class="project-stack">
+        <span class="tag">AI Tools</span>
+        <span class="tag">Web Dev</span>
+        <span class="tag">Deployment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="section-label">04 — LEARNING</div>
+  <h2 class="section-title">Education & Certifications</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <div class="edu-degree">Executive Post Graduate Program — Cloud Computing & DevOps</div>
+      <div class="edu-school">Indian Institute of Technology (IIT) Roorkee</div>
+      <div class="edu-year">2023 – 2024 · Online/Distance</div>
+    </div>
+
+    <div class="edu-card fade-in">
+      <div class="edu-degree">Bachelor of Arts — Economics & Statistics</div>
+      <div class="edu-school">Govt. Degree College Baramulla</div>
+      <div class="edu-year">2017 – 2022 · Baramulla, J&K</div>
+    </div>
+  </div>
+
+  <div class="certs">
+    <div class="cert-badge fade-in">
+      <div class="cert-icon">🔶</div>
+      AWS Certified — Intellipaat
+    </div>
+    <div class="cert-badge fade-in">
+      <div class="cert-icon">🔷</div>
+      MS Azure — Intellipaat
+    </div>
+    <div class="cert-badge fade-in">
+      <div class="cert-icon">🐧</div>
+      Linux Administration — Intellipaat
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section">
+    <div class="section-label" style="justify-content: center;">05 — CONTACT</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">Open to new opportunities in cloud infrastructure, IT administration, and enterprise systems. Feel free to reach out.</p>
+
+    <div class="contact-links">
+      <a href="mailto:umarrashid414@gmail.com" class="contact-link">
+        ✉ umarrashid414@gmail.com
+      </a>
+      <a href="tel:+917889648810" class="contact-link">
+        📞 +91 7889648810
+      </a>
+      <a href="https://github.com/Umii414" target="_blank" class="contact-link">
+        ↗ github.com/Umii414
+      </a>
+      <a href="https://www.linkedin.com/in/umar-rashid-15a6841b1" target="_blank" class="contact-link">
+        ↗ linkedin.com/in/umar-rashid
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 Umar Rashid · Built with purpose · Hyderabad, India
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
